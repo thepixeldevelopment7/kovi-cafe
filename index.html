@@ -103,7 +103,11 @@ a{color:inherit}
 }
 
 /* ---------- MARQUEE ---------- */
-.marquee{background:var(--coral);color:#fff;overflow:hidden;padding-block:16px}
+.marquee{background:var(--coral);color:#fff;overflow:hidden;padding-block:16px;will-change:transform}
+/* nothing that moves may push the page wider than the screen (keeps phones from sliding sideways) */
+main{overflow-x:hidden}
+@supports (overflow:clip){main{overflow-x:clip}}
+.fs-stage,.fd-stage{will-change:transform}
 .mq{display:flex;width:max-content;animation:mq 30s linear infinite}
 .mq span{font-family:var(--f-display);font-weight:900;font-size:clamp(1.3rem,2.6vw,2.2rem);padding-right:36px;display:flex;align-items:center;gap:36px;white-space:nowrap}
 .mq span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--sage)}
@@ -645,6 +649,7 @@ placeWords(); mobW.addEventListener?mobW.addEventListener('change',placeWords):m
 const ST=window.ScrollTrigger;
 if(gsapOK&&ST&&!reduce){
   gsap.registerPlugin(ST);
+  ST.config({ignoreMobileResize:true});   // phone address bar showing/hiding must not make animations jump
   const sc=(trigger,start,end,s)=>({trigger,start,end,scrub:s||.9});
   /* page progress bar */
   gsap.fromTo('#sprog',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
@@ -655,7 +660,8 @@ if(gsapOK&&ST&&!reduce){
     .fromTo('#fsWord',{y:0},{y:()=>mobW.matches?-24:-160,ease:'none'},0)
     .fromTo('#fsDots',{y:0,opacity:1},{y:40,opacity:0,ease:'none'},0);
   /* marquee tilts with the scroll */
-  gsap.fromTo('.marquee',{rotation:-2.5,scale:1.06},{rotation:2.5,scale:1.06,ease:'none',scrollTrigger:sc('.marquee','top bottom','bottom top',.4)});
+  const tilt=mobW.matches?1.5:2.5;
+  gsap.fromTo('.marquee',{rotation:-tilt,scale:1.06},{rotation:tilt,scale:1.06,ease:'none',scrollTrigger:sc('.marquee','top bottom','bottom top',.4)});
   /* section headings rise in */
   gsap.utils.toArray('.sec-head').forEach(h=>gsap.fromTo(h.children,{y:70,opacity:0},{y:0,opacity:1,stagger:.2,ease:'power2.out',scrollTrigger:sc(h,'top 92%','top 58%')}));
   gsap.fromTo('#tabs .tab',{y:30,opacity:0},{y:0,opacity:1,stagger:.08,ease:'power2.out',scrollTrigger:sc('#tabs','top 95%','top 72%')});
@@ -673,7 +679,7 @@ if(gsapOK&&ST&&!reduce){
   gsap.fromTo('#fdWord',{y:()=>mobW.matches?20:140},{y:()=>mobW.matches?-20:-140,ease:'none',immediateRender:true,scrollTrigger:{...sc('.fd','top bottom','bottom top'),invalidateOnRefresh:true}});
   gsap.fromTo('.fd-text',{x:70,opacity:0},{x:0,opacity:1,ease:'power2.out',scrollTrigger:sc('.fd-grid','top 88%','top 45%')});
   /* story: the coral panel opens up, facts slide in one by one */
-  gsap.fromTo('.story',{clipPath:'inset(7% 5% round 48px)'},{clipPath:'inset(0% 0% round 0px)',ease:'none',scrollTrigger:sc('.story','top bottom','top 25%')});
+  if(!mobW.matches)gsap.fromTo('.story',{clipPath:'inset(7% 5% round 48px)'},{clipPath:'inset(0% 0% round 0px)',ease:'none',scrollTrigger:sc('.story','top bottom','top 25%')});   // heavy repaint, desktop only
   gsap.fromTo('.story-grid > div:first-child > *',{y:60,opacity:0},{y:0,opacity:1,stagger:.15,ease:'power2.out',scrollTrigger:sc('.story','top 80%','top 25%')});
   gsap.fromTo('.fact',{x:90,opacity:0},{x:0,opacity:1,stagger:.25,ease:'power2.out',scrollTrigger:sc('.facts','top 88%','bottom 75%')});
   /* visit */
