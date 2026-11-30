@@ -6,9 +6,7 @@
 <title>KOVI Café · Ormeau</title>
 <meta name="description" content="KOVI Café, Ormeau: specialty coffee, matcha and signature cold foam. Woman-owned, locally loved, house-made syrups. Order online for pickup.">
 <link rel="icon" type="image/png" href="img/kovi-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Manrope:wght@400;500;700;800&family=DM+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="fonts.css">
 <style>
 /* KOVI brand: coral studio backdrop, sage plates, red cup logo. Hero = flavour switcher; each drink brings its own colour world. */
 :root{
@@ -55,7 +53,7 @@ a{color:inherit}
 .fs-word{position:absolute;left:0;right:0;top:50%;translate:0 -54%;text-align:center;font-family:var(--f-display);font-weight:900;font-size:clamp(5rem,22vw,22rem);line-height:.8;letter-spacing:-.05em;color:var(--deep);opacity:.1;white-space:nowrap;pointer-events:none;user-select:none}
 .fs-grid{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4vw}
 .fs-text{max-width:400px;display:flex;flex-direction:column;gap:14px;color:var(--deep);transition:color .9s}
-.fs-text .eyebrow{color:var(--acc);transition:color .9s}
+.fs-text .eyebrow{color:var(--deep);color:color-mix(in srgb,var(--acc) 20%,var(--deep));transition:color .9s}
 .fs-text .tag{font-family:var(--f-display);font-weight:900;font-size:clamp(1.05rem,1.6vw,1.3rem);letter-spacing:-.01em}
 .fs-name{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:clamp(2.6rem,5.4vw,5rem);line-height:.95}
 .fs-desc{color:var(--deep);opacity:.82;font-size:1rem;max-width:36ch}
@@ -150,7 +148,8 @@ main{overflow-x:hidden}
 .fd-stage{position:relative;width:min(34vw,52vh,480px);aspect-ratio:4/5}
 .fd-stage .arch{border-radius:36px 36px 999px 999px}
 .fd-text{max-width:460px;display:flex;flex-direction:column;gap:14px;color:var(--fdeep)}
-.fd-text .eyebrow{color:var(--facc)}
+.fd-text .eyebrow{color:var(--fdeep);color:color-mix(in srgb,var(--facc) 20%,var(--fdeep))}
+.fd .sec-head h2 em{color:var(--fdeep)}
 .fd-name{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:clamp(2.4rem,4.8vw,4.4rem);line-height:.95}
 .fd-desc{opacity:.82;max-width:38ch}
 .fd-nav{display:flex;align-items:center;gap:22px;margin-top:10px}
@@ -185,8 +184,9 @@ main{overflow-x:hidden}
 .story{background:var(--coral);color:#fff;padding-block:110px;position:relative;overflow:hidden}
 .story-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center}
 .story h2{font-size:clamp(2.4rem,5.4vw,4.6rem)}
-.story h2 em{font-style:italic;color:#FFE1D6}
-.story .lead{font-size:1.1rem;margin-top:20px;max-width:46ch;color:#FFE9E2}
+.story h2 em{font-style:italic;color:var(--ink)}
+.story .lead{font-size:1.1rem;margin-top:20px;max-width:46ch;color:#2B1712}
+.story .quote,.story .eyebrow{color:var(--ink)!important}
 .quote{margin-top:26px;font-family:var(--f-display);font-style:italic;font-size:1.4rem;border-left:4px solid var(--sage);padding-left:18px}
 .facts{display:grid;gap:14px}
 .fact{background:var(--cream);color:var(--ink);border-radius:24px;padding:22px 24px;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center}
@@ -215,6 +215,12 @@ main{overflow-x:hidden}
 footer{background:var(--ink);color:#d9d2cc;padding-block:40px calc(env(safe-area-inset-bottom,0px) + 40px)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.86rem}
 footer .brand b{color:#fff}
+footer .legal{display:flex;gap:18px;flex-wrap:wrap}
+footer .legal a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+footer .fine{margin:22px auto 0;font-size:.78rem;color:#bdb4ad;line-height:1.55}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;background:#fff;color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.skip:focus{top:12px}
+.ai-tag{position:absolute;left:14px;bottom:14px;z-index:2;font:500 .68rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(31,26,23,.62);padding:5px 10px;border-radius:999px}
 
 /* ---------- PRODUCT POP-UP ---------- */
 .item{cursor:pointer}
@@ -278,10 +284,11 @@ body.lock{overflow:hidden}
 </style>
 </head>
 <body>
+<a class="skip" href="#menu">Skip to menu</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="KOVI Café home"><img src="img/kovi-logo.png" alt="" width="150" height="150"><b>KOVI.</b><i>Café</i></a>
+    <a class="brand" href="#top" aria-label="KOVI Café home"><img src="img/kovi-logo.png" alt="KOVI Café logo" width="150" height="150"><b>KOVI.</b><i>Café</i></a>
     <nav class="links" aria-label="Main"><a href="#menu">Menu</a><a href="#food">Food</a><a href="#story">Our story</a><a href="#visit">Visit</a></nav>
     <a class="btn btn-red" id="orderTop" href="#" target="_blank" rel="noopener">Order now</a>
   </div>
@@ -304,7 +311,7 @@ body.lock{overflow:hidden}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
-    <div class="fs-stage" id="fsStage"><div class="arch" id="archA"><img id="imgA" alt="" src="img/bueno-iced-latte.webp"></div></div>
+    <div class="fs-stage" id="fsStage"><div class="arch" id="archA"><img id="imgA" alt="Bueno Iced Latte in a KOVI cup" src="img/bueno-iced-latte.webp"></div></div>
     <div class="fs-side">
       <span class="fs-count"><b id="fsNum">01</b> / <span id="fsTotal">07</span></span>
       <button class="next" id="fsNext" type="button" aria-label="Next drink"><img id="nextImg" alt="" src="img/cookie-butter-iced-latte-t.webp"><span>Next: <span id="nextName">Cookie Butter</span></span></button>
@@ -329,7 +336,7 @@ body.lock{overflow:hidden}
     </div>
     <div class="tabs" id="tabs" role="group" aria-label="Menu sections"></div>
     <div class="grid" id="grid"></div>
-    <div class="menu-foot"><span>Menu and prices from our online ordering. Items can sell out during the day.</span><a class="btn btn-red" id="orderMenu" href="#" target="_blank" rel="noopener">Order for pickup</a></div>
+    <div class="menu-foot"><span>Menu and prices (AUD) from our online ordering. Items can sell out during the day. Some photos are illustrative.</span><a class="btn btn-red" id="orderMenu" href="#" target="_blank" rel="noopener">Order for pickup</a></div>
   </div>
 </section>
 
@@ -341,7 +348,7 @@ body.lock{overflow:hidden}
     <p>Bagels, croissants, wraps and pastries from Fuel Bakehouse and Burleigh Baker. Swipe or tap to explore.</p>
   </div>
   <div class="wrap fd-grid">
-    <div class="fd-stage" id="fdStage"><div class="arch"><img alt="" src="img/mortadella-croissant.webp"></div></div>
+    <div class="fd-stage" id="fdStage"><div class="arch"><img id="fdImg" alt="Mortadella Croissant" src="img/mortadella-croissant.webp"></div></div>
     <div class="fd-text">
       <span class="eyebrow" id="fdCat">From the cabinet</span>
       <h3 class="fd-name" id="fdName">Mortadella Croissant</h3>
@@ -362,11 +369,11 @@ body.lock{overflow:hidden}
     <div>
       <span class="eyebrow" style="color:#FFE1D6">Our story</span>
       <h2 style="margin-top:12px">Woman-owned, <em>locally</em> loved.</h2>
-      <p class="lead">KOVI started as a dream and became a place where amazing people walk through the doors every day. Every syrup is made in house, every cold brew is brewed for 24 hours, and every drink is made with love.</p>
+      <p class="lead">Specialty coffee, matcha and our signature cold foam, served with a smile in Ormeau. Our syrups are made in house, our cold brew is brewed in house for 24 hours, and every drink is made with love.</p>
       <p class="quote">“We take our coffee seriously. Ourselves? Not so much.”</p>
     </div>
     <div class="facts">
-      <div class="fact"><i>01</i><div><h3>House-made syrups</h3><p>Our flavours are made right here, not poured from a bottle.</p></div></div>
+      <div class="fact"><i>01</i><div><h3>House-made syrups</h3><p>Our syrups are made right here in house, with love.</p></div></div>
       <div class="fact"><i>02</i><div><h3>24-hour cold brew</h3><p>Brewed fresh in house daily with UnTinto specialty beans. Top it with cold foam.</p></div></div>
       <div class="fact"><i>03</i><div><h3>Signature cold foam</h3><p>From Bueno to Cookie Butter to Blackberry Cheesecake, our cold foam series is what we're known for.</p></div></div>
       <div class="fact"><i>04</i><div><h3>Local partners</h3><p>Pastries from Fuel Bakehouse, sourdough from Burleigh Baker and cookies from ButterBoy.</p></div></div>
@@ -404,8 +411,9 @@ body.lock{overflow:hidden}
   <div class="wrap">
     <span class="brand"><img src="img/kovi-logo.png" alt="" width="36" height="36" style="width:36px;height:36px"><b>KOVI.</b></span>
     <span>© <span id="yr">2026</span> KOVI Café · Ormeau, Gold Coast</span>
-    <span>Good sip, good mood.</span>
+    <nav class="legal" aria-label="Legal"><a href="privacy.html">Privacy &amp; Cookies</a><a href="privacy.html#terms">Terms</a><a href="privacy.html#accessibility">Accessibility</a></nav>
   </div>
+  <p class="wrap fine">Prices in AUD as listed on our online ordering and may change. Some menu photos are illustrative and the real item may look a little different. This website uses no cookies and collects no personal information.</p>
 </footer>
 
 <div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmName">
@@ -431,8 +439,8 @@ body.lock{overflow:hidden}
 <div class="sticky"><a class="btn btn-red" id="orderSticky" href="#" target="_blank" rel="noopener">Order now · pickup</a></div>
 
 <script src="menu-data.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script>
 (function(){
 const ORDER_URL='https://www.kovicafe.com.au/s/order?location=L6QDN1HFVV9MG';
@@ -460,6 +468,7 @@ const mobW=matchMedia('(max-width:860px)');   // on phones the big name sits on 
 
 function setText(f,i){
   $('fsCat').textContent=f.cat; $('fsName').textContent=f.n; $('fsDesc').textContent=f.d; $('fsPrice').textContent=f.p;
+  const hi=$('imgA'); if(hi)hi.alt=f.n+' in a KOVI cup';
   $('fsWord').textContent=f.w; $('fsWord').style.setProperty('--len',f.w.length); $('fsNum').textContent=String(i+1).padStart(2,'0');
   const nx=F[(i+1)%F.length]; $('nextImg').src='img/'+nx.img+'-t.webp'; $('nextName').textContent=nx.n.replace(/ Iced Latte$/,'');
   fs.style.setProperty('--bg',f.bg); fs.style.setProperty('--deep',f.deep); fs.style.setProperty('--acc',f.acc);
@@ -536,6 +545,7 @@ FD.forEach(f=>{const im=new Image();im.src=f.it.img.replace('-t.webp','.webp');}
 const nice=n=>n.replace(' (2 pieces)',' (2)').replace('Danish - ','Danish: ');
 function fdText(f,i){
   $('fdCat').textContent=f.it.c==='Food'?'From the cabinet':'Fresh pastry'; $('fdName').textContent=nice(f.it.n); $('fdDesc').textContent=f.it.d||''; $('fdPrice').textContent=f.it.p;
+  const fi=[...fdStage.querySelectorAll('.arch img')].pop(); if(fi)fi.alt=f.it.n;
   $('fdWord').textContent=f.w; $('fdWord').style.setProperty('--len',f.w.length); $('fdNum').textContent=String(i+1).padStart(2,'0');
   fd.style.setProperty('--fbg',f.bg); fd.style.setProperty('--fdeep',f.deep); fd.style.setProperty('--facc',f.acc);
   [...fdDots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
@@ -582,7 +592,7 @@ function openItem(name){
   const it=byName[name]; if(!it)return;
   pmItem=it; pmSize=it.sizes&&it.sizes.length?it.sizes[0]:null; pmSel={}; pmQty=1; lastFocus=document.activeElement;
   $('pmCat').textContent=it.c; $('pmName').textContent=it.n; $('pmPrice').textContent=it.p; $('pmDesc').textContent=it.full||it.d||'';
-  $('pmPic').innerHTML=it.img?`<img src="${it.img.replace('-t.webp','.webp')}" alt="${esc(it.n)}">`:`<div class="ph"><img src="img/kovi-logo.png" alt=""><div><b>${esc(it.n)}</b><br><small>Good sip, good mood.</small></div></div>`;
+  $('pmPic').innerHTML=it.img?`<img src="${it.img.replace('-t.webp','.webp')}" alt="${esc(it.n)}${it.ai?' (illustrative photo)':''}">${it.ai?'<span class="ai-tag">Illustrative photo</span>':''}`:`<div class="ph"><img src="img/kovi-logo.png" alt=""><div><b>${esc(it.n)}</b><br><small>Good sip, good mood.</small></div></div>`;
   let h='';
   if(it.sizes&&it.sizes.length){
     h+=`<div class="pm-group" data-g="size"><div class="pm-gh"><b>Size</b><span>Choose 1</span></div><div class="chips">`+
@@ -620,7 +630,15 @@ pm.addEventListener('click',e=>{
 });
 $('qMinus').onclick=()=>{pmQty=Math.max(1,pmQty-1);$('qNum').textContent=pmQty;pmTotal();};
 $('qPlus').onclick=()=>{pmQty=Math.min(20,pmQty+1);$('qNum').textContent=pmQty;pmTotal();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeItem();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeItem();
+  if(e.key==='Tab'&&!pm.hidden){   /* keep keyboard focus inside the open pop-up */
+    const f=[...pm.querySelectorAll('button,a[href],[tabindex="0"]')].filter(x=>x.offsetParent!==null);
+    if(!f.length)return; const a=f[0], z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+  }
+});
 const opener=e=>{const el=e.target.closest('[data-n]');if(!el)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(e.type==='keydown')e.preventDefault();if(e.type==='click'&&el.closest('.strip')&&strip.dataset.dragged==='1')return;openItem(el.dataset.n);};
 grid.addEventListener('click',opener); grid.addEventListener('keydown',opener);
 $('fdOrder').addEventListener('click',()=>{if(FD[fcur])openItem(FD[fcur].it.n);});
